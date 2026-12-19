@@ -8,25 +8,28 @@ description: Live timestamped AI & Development Logger synced across devices via 
 > **PURPOSE:** Maintain a **live, authentic, timestamped `AI_DEV_LOG.md`** synced to GitHub (`https://github.com/certifiedtechidiot/atlasskill`) so switching devices never breaks logging and the log is never retrospective.
 
 ## HARD RULES (NEVER VIOLATE)
-1. **Blind Review Clean:** NEVER write any student name, school name, city, phone number, API key, or personal data inside `AI_DEV_LOG.md`, `PROJECT_STATE.md`, or commit messages.
-2. **Real Timestamps Only:** Fetch the real current **IST (`UTC+05:30`)** time via system clock (`YYYY-MM-DD HH:MM IST`). Never estimate or backdate timestamps.
-3. **Log Honestly:** Record what was *actually* executed and tested in the current turn. If something was not tested yet, write `"Not yet tested"` instead of claiming it passed.
-4. **Sync First, Push Immediately:** Always pull remote commits before appending so logs from another device are never overwritten.
+1. **Blind Review Clean:** NEVER write any student name, school name, city, OS account username (`C:\Users\<name>`), phone number, API key, or personal data inside `AI_DEV_LOG.md`, `PROJECT_STATE.md`, or commit messages. Sanitize/redact those details if they appear in a prompt.
+2. **Real IST Timestamps Only:** Fetch the real current **IST (`UTC+05:30`)** time via system clock (`YYYY-MM-DD HH:MM IST`), never local server UTC and never estimated or backdated.
+3. **Log Honestly:** Record only what was *actually* executed and observed in the current turn. If something was not tested yet, write `"Not yet tested"` instead of claiming it passed.
+4. **Pull Before Edit:** Always pull remote commits *before* editing `AI_DEV_LOG.md` so logs from another device are never overwritten.
 
 ## EXECUTION PROTOCOL (Run Whenever `/atlaslog` Is Called)
 
-### Step 1 — Locate & Sync the Sync Repo
-Find the local clone of `https://github.com/certifiedtechidiot/atlasskill.git` (check `D:\atlasskill`, `$HOME/atlasskill`, or current workspace; if missing, clone it to a clean path).
+### Step 1 — Locate & Sync the Repo
+Check if the current skill directory itself is a git clone of `atlasskill`, else check `D:\atlasskill` or `$HOME/atlasskill` (if missing anywhere, clone `https://github.com/certifiedtechidiot/atlasskill.git`). Run before editing:
 ```bash
-git pull --rebase origin main
+git pull --rebase --autostash origin main
 ```
-*(If the remote branch is ahead or diverged, pull/rebase cleanly and never force-push.)*
+*(If a push is later rejected because another device pushed concurrently, run `git pull --rebase --autostash origin main`, keep both chronological entries without deleting either, and push cleanly. Never force-push.)*
 
-### Step 2 — Get Current IST Timestamp
-Use PowerShell / Python / Bash to read the real current time in `IST (UTC+05:30)` formatted as `YYYY-MM-DD HH:MM IST`.
+### Step 2 — Get Exact Current IST Timestamp
+Run this timezone-safe command (works even if the host/container clock defaults to UTC):
+```bash
+python -c "from datetime import datetime, timezone, timedelta; print(datetime.now(timezone(timedelta(hours=5,minutes=30))).strftime('%Y-%m-%d %H:%M IST'))"
+```
 
 ### Step 3 — Append Live Entry to `AI_DEV_LOG.md`
-Append to `AI_DEV_LOG.md` inside the `atlasskill` repo using this exact concise format:
+Append to `AI_DEV_LOG.md` inside the `atlasskill` repo using this exact concise format (sanitized for blind review):
 
 ```markdown
 ### [YYYY-MM-DD HH:MM IST] — <Short Step Title>

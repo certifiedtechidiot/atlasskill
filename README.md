@@ -2,21 +2,18 @@
 
 Live timestamped logging skill for **ATLAS Hackathon 2026 (`TC3: Accessible Everything`)**. Keeps `AI_DEV_LOG.md` and `PROJECT_STATE.md` synced to GitHub so logs stay live, blind-review clean, and continuous across devices.
 
-## Install on Any Device
+## Install on Any Device (1 Command — Auto-Updates via Git!)
 
 ### Windows (PowerShell)
 ```powershell
-git clone https://github.com/certifiedtechidiot/atlasskill.git D:\atlasskill
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\antigravity\skills\atlaslog"
-Copy-Item D:\atlasskill\SKILL.md "$env:USERPROFILE\.gemini\antigravity\skills\atlaslog\SKILL.md" -Force
+git clone https://github.com/certifiedtechidiot/atlasskill.git "$env:USERPROFILE\.gemini\antigravity\skills\atlaslog"
 ```
 
 ### Linux / macOS
 ```bash
-git clone https://github.com/certifiedtechidiot/atlasskill.git ~/atlasskill
-mkdir -p ~/.gemini/antigravity/skills/atlaslog
-cp ~/atlasskill/SKILL.md ~/.gemini/antigravity/skills/atlaslog/SKILL.md
+git clone https://github.com/certifiedtechidiot/atlasskill.git ~/.gemini/antigravity/skills/atlaslog
 ```
+*(Using other AI tools/IDEs that don't scan `.gemini/antigravity/skills`? Clone anywhere and tell the agent once: `"Follow SKILL.md inside D:\atlasskill\SKILL.md at the end of every prompt."`)*
 
 ## Usage
 Just add `/atlaslog` (or *"run atlaslog"*) at the end of any build prompt:
